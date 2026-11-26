@@ -1200,6 +1200,33 @@ items:
                   "command": "docker",
                   "args": ["run", "--rm", "-i", "mcp/sequentialthinking"]
                 }
+    - id: specstream
+      name: SpecStream
+      description:
+          Live web search and page reading for AI agents over MCP. A search returns ranked sources and, for a question
+          with one answer, that answer with the page it was read from. Page reading returns the text of known URLs,
+          PDFs included.
+      author: SpecStream
+      url: https://specstream.ai/docs/integrations/zoo-code
+      tags:
+          - web-search
+          - search-engine
+          - content-extraction
+          - research
+      content:
+          - name: Remote Server (API Key)
+            content: |
+                {
+                  "type": "streamable-http",
+                  "url": "https://api.specstream.ai/mcp?tools=search",
+                  "headers": {
+                    "Authorization": "Bearer {{SPECSTREAM_API_KEY}}"
+                  }
+                }
+            parameters:
+                - name: SpecStream API Key
+                  key: SPECSTREAM_API_KEY
+                  placeholder: your_specstream_api_key
     - id: supabase
       name: Supabase
       description: The official Supabase MCP server connects your AI tools to Supabase to perform tasks like launching
